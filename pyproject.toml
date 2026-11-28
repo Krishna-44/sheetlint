@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sheetlint"
+version = "0.1.0"
+description = "A linter for the spreadsheet your business runs on — finds formulas that do not match their neighbours, totals that miss a row, constants typed over formulas, broken references and circular dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Krishna Goyal" }]
+keywords = ["excel", "xlsx", "spreadsheet", "linter", "static-analysis",
+            "audit", "openpyxl", "data-quality", "finance", "ci"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Financial and Insurance Industry",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Office/Business :: Financial :: Spreadsheet",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = ["openpyxl>=3.1", "pydantic>=2.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sheetlint = "sheetlint.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Krishna-44/sheetlint"
+Issues = "https://github.com/Krishna-44/sheetlint/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sheetlint"]
+
+[tool.hatch.build.targets.sdist]
+include = ["sheetlint", "samples", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers"

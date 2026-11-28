@@ -1,0 +1,35 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run tests
+        run: pytest
+      # An .xlsx is a zip with embedded timestamps, so its bytes differ on
+      # every save. What must stay stable is what the tool finds in it.
+      - name: Regenerating the sample must not change what the tool finds
+        run: |
+          python samples/generate.py
+          pytest tests/test_engine_cli.py -k Sample
+      - name: Lint the sample end to end
+        run: |
+          sheetlint checks
+          sheetlint demo
